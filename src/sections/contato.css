@@ -38,6 +38,10 @@
 .enche { position: relative; display: block; white-space: nowrap; }
 .enche::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--papel-claro); white-space: nowrap;
   clip-path: polygon(0 -10%, calc(var(--x, 1) * 118%) -10%, calc(var(--x, 1) * 118% - 12%) 110%, 0 110%); }
+.contato__insta { display: inline-flex; align-items: center; gap: 0.5em; margin-top: calc(22 * var(--u)); padding: 0.4em 0.2em; font-family: var(--mono); font-size: max(14px, calc(16 * var(--u))); letter-spacing: 0.04em; color: var(--papel-claro); transition: color 0.3s; }
+.contato__insta svg { width: 1.2em; height: 1.2em; fill: currentColor; }
+@media (hover: hover) { .contato__insta:hover { color: var(--brilho); } }
+.contato__insta:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
 .contato__botao { margin-top: calc(40 * var(--u)); height: calc(74 * var(--u)); min-height: 52px; padding: 0 calc(62 * var(--u)); font-size: max(15px, calc(19 * var(--u))); }
 
 /* o fotógrafo sangra pela direita: o ombro cortado pela borda da foto fica fora da tela */
