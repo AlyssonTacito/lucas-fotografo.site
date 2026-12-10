@@ -1,0 +1,12 @@
+/* Abertura. O fundo, a marca e o número já estão no <head> do index.html; aqui ficam as fotos em tela cheia. */
+.abre { background: var(--noite); }
+.abre__marca { width: calc(52 * var(--u)); height: calc(52 * var(--u)); min-width: 44px; min-height: 44px; }
+.abre__ponto { fill: var(--acento); }
+/* as fotos entram por uma borda inclinada que varre da esquerda para a direita (--varre de 0 a 1) */
+.abre__filme { position: absolute; inset: 0; visibility: hidden;
+  clip-path: polygon(0 0, calc(var(--varre, 0) * 130% + 0%) 0, calc(var(--varre, 0) * 130% - 22%) 100%, 0 100%); }
+.abre.is-filme .abre__filme { visibility: visible; }
+.abre__tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a tinta: o acento por cima das fotos, no modo de cor, como um banho de filtro */
+.abre__tinta { position: absolute; inset: 0; background: var(--tinta-cor, var(--acento)); mix-blend-mode: color; opacity: var(--tinta-op, 0); }
+.abre__filme::after { content: ''; position: absolute; inset: 0; background: url('/img/grao.png') 0 0 / 200px 200px; mix-blend-mode: overlay; opacity: 0.35; }

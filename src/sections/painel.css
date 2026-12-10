@@ -1,0 +1,52 @@
+/* O painel escuro das fotos assinadas: sobe por cima do hero com a borda de cima inclinada (--ye e --yd são a altura
+   da borda na esquerda e na direita, em px, postas pelo motion/palco.js). */
+.painel { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: var(--noite); color: var(--giz);
+  clip-path: polygon(0 var(--ye, 100%), 100% var(--yd, 100%), 100% 100%, 0 100%); }
+.painel__tinta { position: absolute; inset: 0; background: var(--noite-2); opacity: var(--tinta-op, 0); }
+
+/* o título gigante de fundo: de margem a margem (o JS acerta o tamanho), num degradê que some para baixo */
+.painel__titulo, .campanhas__titulo { position: absolute; left: var(--m); right: var(--m); top: calc(30 * var(--u)); margin: 0; font-weight: 900; font-size: calc(262 * var(--u)); line-height: 0.84; white-space: nowrap; text-align: center;
+  color: transparent; background: linear-gradient(180deg, var(--titulo-a) 4%, var(--titulo-b) 62%, rgba(0, 0, 0, 0) 97%); -webkit-background-clip: text; background-clip: text; opacity: var(--titulo-op, 1); }
+
+/* a régua dos anos: números vazados, um fio em cada um e os tracinhos no pé; anda mais devagar que o trilho */
+.regua { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform: translate3d(var(--regua-x, 0px), 0, 0); opacity: var(--titulo-op, 1); pointer-events: none; }
+.regua::after { content: ''; position: absolute; left: -50vw; width: 500vw; bottom: 0; height: calc(20 * var(--u));
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px calc(56 * var(--u))); }
+.regua__ano { position: absolute; bottom: calc(112 * var(--u)); font-family: var(--titulo); font-weight: 700; font-size: calc(92 * var(--u)); line-height: 1; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: calc(1.3 * var(--u)) rgba(255, 255, 255, 0.13); }
+.regua__ano::before { content: ''; position: absolute; left: calc(-26 * var(--u)); bottom: calc(-112 * var(--u)); height: calc(330 * var(--u)); width: 1px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.1)); }
+.regua__ano:nth-child(1) { left: calc(50% - 400 * var(--u)); }
+.regua__ano:nth-child(2) { left: calc(50% + 160 * var(--u)); }
+.regua__ano:nth-child(3) { left: calc(50% + 720 * var(--u)); }
+.regua__ano:nth-child(4) { left: calc(50% + 1280 * var(--u)); }
+.regua__ano:nth-child(5) { left: calc(50% + 1840 * var(--u)); }
+
+/* o trilho: as cópias 2 a 5, em alturas alternadas (a primeira é a que vem voando do hero) */
+.trilho { position: absolute; inset: 0; margin: 0; transform: translate3d(var(--trilho-x, 0px), 0, 0); will-change: transform; }
+.trilho > .copia { position: absolute; }
+.trilho > .copia:nth-child(1) { left: calc(50% + 290 * var(--u)); top: calc(292 * var(--u)); }
+.trilho > .copia:nth-child(2) { left: calc(50% + 750 * var(--u)); top: calc(56 * var(--u)); }
+.trilho > .copia:nth-child(3) { left: calc(50% + 1210 * var(--u)); top: calc(258 * var(--u)); }
+.trilho > .copia:nth-child(4) { left: calc(50% + 1670 * var(--u)); top: calc(140 * var(--u)); }
+
+/* a cópia sob o cursor: o papel inclina e a luz passa por cima (motion/copias.js põe --rx, --ry, --lx, --ly) */
+@media (hover: hover) {
+  .copia__papel { transition: transform 0.6s var(--curva), box-shadow 0.6s var(--curva); }
+  .copia.is-viva .copia__papel { transition: transform 0.12s linear, box-shadow 0.6s var(--curva); }
+  .copia.is-viva { --luz: 1; z-index: 2; }
+}
+.copia__selo { transition: transform 0.6s var(--curva); }
+.copia.is-viva .copia__selo { transform: scale(1.18) rotate(40deg); }
+
+/* A FRASE */
+.frase { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; margin: 0; text-align: center; pointer-events: none; }
+.frase__aspas { display: block; height: calc(42 * var(--u)); font-size: calc(112 * var(--u)); font-weight: 800; line-height: 0.82; letter-spacing: 0.1em; color: color-mix(in srgb, var(--giz) 48%, transparent);
+  opacity: var(--fim-op, 0); transform: translateY(calc((1 - var(--fim-op, 0)) * 14 * var(--u))); }
+.frase__bloco { position: relative; margin-top: calc(48 * var(--u)); transform: translate3d(var(--fx, 0px), 0, 0) scale(var(--fs, 1)); transform-origin: 50% 50%; will-change: transform; }
+.frase__linhas { display: grid; justify-items: center; font-weight: 800; font-size: calc(104 * var(--u)); line-height: 0.98; letter-spacing: 0; color: var(--giz); }
+/* cada linha enche da esquerda para a direita por uma borda inclinada (--x vai de 0 a 1) */
+.frase__linha { display: block; white-space: nowrap; padding: 0 0.04em;
+  clip-path: polygon(0 -10%, calc(var(--x, 0) * 118%) -10%, calc(var(--x, 0) * 118% - 12%) 110%, 0 110%); }
+/* a mesma frase em pontos, desenhada num canvas atrás das linhas (motion/frase.js) */
+.frase__pontos { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.frase__sub { margin-top: calc(46 * var(--u)); font-size: max(13px, calc(15.5 * var(--u))); line-height: 1.6; color: var(--giz);
+  opacity: var(--fim-op, 0); transform: translateY(calc((1 - var(--fim-op, 0)) * 14 * var(--u))); }

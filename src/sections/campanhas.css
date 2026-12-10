@@ -1,0 +1,39 @@
+/* CAMPANHAS: cena presa. O título e o fundo ficam; o objeto do meio e o texto trocam por marco (motion/campanhas.js). */
+.campanhas { position: relative; height: calc(var(--camp-telas, 4.6) * 100svh); background: var(--noite); color: var(--giz); }
+.campanhas__preso { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--noite); }
+.campanhas__titulo { left: calc(60 * var(--u)); right: calc(60 * var(--u)); top: calc(86 * var(--u)); font-size: calc(360 * var(--u)); }
+
+.campanhas__pecas { position: absolute; inset: 0; }
+/* no desktop a faixa de marcas do pé passa por trás do objeto (a pessoa recortada cobre o meio dela) */
+@media (min-width: 761px) {
+  .campanhas__pecas { z-index: 1; }
+  .campanhas__info, .campanhas__botao { z-index: 2; }
+}
+.peca { position: absolute; left: 50%; top: 49%; margin: 0; opacity: 0; visibility: hidden; transform: translate(-50%, -50%); will-change: transform, opacity; }
+.peca.is-ativa { opacity: 1; visibility: visible; }
+.peca img { display: block; max-width: none; }
+.peca--objeto img { width: calc(760 * var(--u)); height: auto; filter: drop-shadow(0 calc(44 * var(--u)) calc(46 * var(--u)) rgba(0, 0, 0, 0.55)); }
+/* objeto em pé (as latas, o frasco): quem manda é a altura */
+.peca--alto img { width: auto; height: calc(660 * var(--u)); }
+/* a pessoa recortada fica de pé no fim da tela, como o retrato do hero */
+.peca--gente { top: auto; bottom: 0; transform: translate(-50%, 0); }
+.peca--gente img { height: 79svh; width: auto; }
+/* as duas capas: folhas de papel sobrepostas, cada uma torta para um lado */
+.peca--dupla { width: calc(560 * var(--u)); height: calc(470 * var(--u)); }
+.peca__folha { position: absolute; top: 0; width: calc(330 * var(--u)); height: auto; padding: calc(10 * var(--u)); background: var(--papel-claro); box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) rgba(0, 0, 0, 0.5); }
+.peca__folha:nth-child(1) { left: 0; transform: rotate(-4deg); z-index: 1; }
+.peca__folha:nth-child(2) { right: 0; top: calc(34 * var(--u)); transform: rotate(3.5deg); }
+
+.campanhas__info { position: absolute; left: var(--m); bottom: calc(132 * var(--u)); display: flex; gap: calc(40 * var(--u)); }
+/* a barrinha de passos: o passo atual é um traço, os outros são pontos */
+.passos { display: grid; align-content: start; gap: calc(5 * var(--u)); padding-top: calc(4 * var(--u)); }
+.passos li { width: calc(7 * var(--u)); min-width: 6px; height: calc(7 * var(--u)); min-height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.26); transition: height 0.6s var(--curva), background-color 0.6s var(--curva); }
+.passos li.is-ativo { height: calc(30 * var(--u)); background: var(--papel-claro); }
+.clientes { position: relative; width: calc(196 * var(--u)); min-width: 170px; height: calc(150 * var(--u)); min-height: 130px; }
+.cliente { position: absolute; left: 0; top: 0; width: 100%; visibility: hidden; }
+.cliente.is-ativo { visibility: visible; }
+.cliente__nome { font-size: max(15px, calc(17.5 * var(--u))); font-weight: 800; letter-spacing: -0.01em; color: var(--papel-claro); }
+.cliente__texto { margin-top: calc(12 * var(--u)); font-size: max(12.5px, calc(13.2 * var(--u))); line-height: 1.34; color: var(--giz-2); }
+
+.campanhas__botao { position: absolute; right: calc(50 * var(--u)); bottom: calc(136 * var(--u)); }
+.campanhas__faixa { position: absolute; left: 0; right: 0; bottom: calc(30 * var(--u)); }

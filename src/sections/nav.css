@@ -1,0 +1,36 @@
+/* Nav fixa. As cores de cada ponta trocam quando o fundo embaixo delas escurece (classes postas pelo motion/nav.js). */
+.nav { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 0; pointer-events: none; --nav-cor: var(--tinta); }
+.nav > * { position: absolute; pointer-events: auto; }
+.nav__marca { left: calc(var(--m) - 4 * var(--u)); top: calc(18 * var(--u)); width: calc(44 * var(--u)); height: calc(44 * var(--u)); min-width: 38px; min-height: 38px; color: var(--tinta); transition: color 0.35s var(--curva), transform 0.5s var(--curva); }
+.nav__marca svg { width: 100%; height: 100%; fill: currentColor; overflow: visible; }
+.nav__marca polygon { transition: transform 0.5s var(--curva); transform-box: fill-box; }
+.nav__ponto { fill: var(--acento); transition: transform 0.5s var(--curva); transform-box: fill-box; transform-origin: 50% 50%; }
+.nav--esq-clara .nav__marca { color: var(--papel-claro); }
+.nav__nome { left: 50%; top: calc(29 * var(--u)); transform: translateX(-50%); font-size: max(15px, calc(19 * var(--u))); font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; color: var(--tinta); transition: opacity 0.4s var(--curva); }
+.nav--sem-nome .nav__nome { opacity: 0; pointer-events: none; }
+.nav__menu { right: calc(var(--m) - 10 * var(--u)); top: calc(18 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); min-width: 44px; min-height: 44px; display: grid; place-content: center; justify-items: end; gap: calc(4.5 * var(--u)); color: var(--tinta); border-radius: 50%; transition: color 0.35s var(--curva), background-color 0.35s var(--curva); }
+.nav--dir-clara .nav__menu { color: var(--papel-claro); }
+/* os dois traços inclinados: o de baixo é mais curto e fica para trás */
+.nav__traco { display: block; width: calc(25 * var(--u)); min-width: 22px; height: max(3px, calc(3.4 * var(--u))); background: currentColor; transform: skewX(-34deg); transition: transform 0.45s var(--curva), width 0.45s var(--curva); }
+.nav__traco:nth-child(2) { width: calc(18 * var(--u)); min-width: 16px; transform: skewX(-34deg) translateX(calc(-4 * var(--u))); }
+
+@media (hover: hover) {
+  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(1) { transform: skewX(-34deg) translateX(calc(-4 * var(--u))); width: calc(18 * var(--u)); }
+  html:not(.rolando) .nav__menu:hover .nav__traco:nth-child(2) { transform: skewX(-34deg) translateX(0); width: calc(25 * var(--u)); }
+  html:not(.rolando) .nav__marca:hover .nav__ponto { transform: scale(1.5); }
+  html:not(.rolando) .nav__marca:hover polygon:nth-of-type(2) { transform: translate(2px, -2px); }
+  html:not(.rolando) .nav__marca:hover polygon:nth-of-type(3) { transform: translate(2px, 2px); }
+}
+.nav__menu:active { transform: scale(0.92); }
+.nav__marca:active { transform: scale(0.94); }
+
+/* menu aberto: a marca e o botão ficam claros, o nome some e os traços viram um X */
+.menu-aberto .nav__marca, .menu-aberto .nav__menu { color: var(--papel-claro); }
+.menu-aberto .nav__nome { opacity: 0; pointer-events: none; }
+.menu-aberto .nav__traco:nth-child(1) { width: calc(25 * var(--u)); transform: translateY(calc(4 * var(--u))) rotate(45deg); }
+.menu-aberto .nav__traco:nth-child(2) { width: calc(25 * var(--u)); transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
+@media (hover: hover) {
+  .menu-aberto .nav__menu:hover { background: rgba(255, 255, 255, 0.12); }
+  html.menu-aberto:not(.rolando) .nav__menu:hover .nav__traco:nth-child(1) { width: calc(25 * var(--u)); transform: translateY(calc(4 * var(--u))) rotate(135deg); }
+  html.menu-aberto:not(.rolando) .nav__menu:hover .nav__traco:nth-child(2) { width: calc(25 * var(--u)); transform: translateY(calc(-4 * var(--u))) rotate(45deg); }
+}

@@ -1,0 +1,25 @@
+/* PROJETO: seção clara que sobe por cima da cena das campanhas. --pe é o atraso do canto esquerdo da borda de cima,
+   em px (motion/projeto.js): nasce reta, inclina no meio da subida e chega reta. */
+.projeto { position: relative; z-index: 2; margin-top: -100svh; min-height: 100svh; display: grid; align-content: center; background: var(--papel); color: var(--tinta);
+  clip-path: polygon(0 var(--pe, 0px), 100% 0, 100% 100%, 0 100%); }
+.projeto__dentro { position: relative; padding: calc(88 * var(--u)) var(--m) calc(56 * var(--u)); }
+.projeto__titulo { font-size: calc(118 * var(--u)); color: var(--acento); white-space: nowrap; }
+
+/* a sanfona: cinco fotos lado a lado; a aberta cresce e fica em cor, as outras ficam estreitas, em retícula */
+.sanfona { display: flex; gap: calc(7 * var(--u)); height: calc(455 * var(--u)); margin-top: calc(34 * var(--u)); }
+.sanfona__foto { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: #cfc8bd; transition: flex-grow 0.8s var(--curva); }
+.sanfona__foto.is-aberta { flex-grow: 3.8; }
+.sanfona__foto img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; transform: translateX(-50%) scale(1.04);
+  filter: grayscale(1) contrast(1.18) brightness(1.04) sepia(0.28); transition: filter 0.8s var(--curva), transform 1.2s var(--curva); }
+.sanfona__foto.is-aberta img { filter: none; transform: translateX(-50%) scale(1); }
+/* a retícula de impressão por cima das fechadas */
+.sanfona__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 1; mix-blend-mode: multiply;
+  background: radial-gradient(circle at 50% 50%, rgba(232, 227, 219, 0) 0 34%, rgba(232, 227, 219, 0.9) 38%) 0 0 / 4px 4px, linear-gradient(rgba(232, 227, 219, 0.35), rgba(232, 227, 219, 0.35));
+  transition: opacity 0.8s var(--curva); }
+.sanfona__foto.is-aberta::after { opacity: 0; }
+.sanfona__foto:focus-visible { outline-offset: -4px; outline-color: var(--acento); }
+.sanfona__foto:active img { transform: translateX(-50%) scale(1.02); }
+
+.projeto__pe { display: grid; grid-template-columns: calc(260 * var(--u)) 1fr auto; align-items: center; margin-top: calc(28 * var(--u)); }
+.projeto__nome { font-size: max(15px, calc(17.5 * var(--u))); font-weight: 800; letter-spacing: -0.01em; }
+.projeto__texto { max-width: calc(380 * var(--u)); min-width: 260px; font-size: max(13px, calc(14.2 * var(--u))); line-height: 1.5; color: var(--tinta-2); }

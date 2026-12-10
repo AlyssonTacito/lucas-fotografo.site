@@ -1,0 +1,99 @@
+/* Base: reset curto, texto, botões e as peças que se repetem (cópia assinada, grão, faixa de marcas). */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--noite); color: var(--tinta); -webkit-text-size-adjust: 100%; scrollbar-width: none; overflow-x: clip; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; font-family: var(--fonte); font-size: 16px; line-height: 1.4; -webkit-font-smoothing: antialiased; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, figure, ul, ol, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--acento-no-escuro); outline-offset: 4px; border-radius: 2px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* títulos: condensada alta em caixa alta */
+.titulo { font-family: var(--titulo); font-weight: 800; text-transform: uppercase; line-height: 0.9; letter-spacing: 0.002em; font-kerning: normal; }
+
+/* grão de papel e de filme: um ladrilho parado por cima das cores chapadas */
+.grao { position: absolute; inset: 0; pointer-events: none; background: url('/img/grao.png') 0 0 / 200px 200px; mix-blend-mode: multiply; opacity: 0.42; }
+/* no escuro, o mesmo ladrilho invertido e somado: pontinhos claros de filme */
+.grao--escuro { filter: invert(1); mix-blend-mode: screen; opacity: 0.22; }
+
+/* botão em pílula: no hover a cor sobe de baixo para cima, com a borda inclinada da marca */
+.botao { --b-fundo: var(--papel-claro); --b-cor: var(--tinta); --b-enche: var(--acento); --b-cor-2: var(--acento-tinta);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate;
+  height: calc(40 * var(--su)); padding: 0 calc(22 * var(--su)); border-radius: 999px; background: var(--b-fundo); color: var(--b-cor);
+  font-weight: 800; font-size: calc(12 * var(--su)); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+  transition: color 0.35s var(--curva), transform 0.2s var(--curva); }
+.botao::before { content: ''; position: absolute; z-index: -1; left: -10%; right: -10%; top: 0; bottom: 0; background: var(--b-enche);
+  transform: translateY(210%) skewY(-4deg); transform-origin: 0 100%; transition: transform 0.5s var(--curva); }
+.botao:active { transform: scale(0.96); }
+.botao--escuro { --b-fundo: var(--tinta); --b-cor: var(--papel-claro); }
+.botao--brilho { --b-fundo: var(--brilho); --b-cor: var(--brilho-tinta); }
+@media (hover: hover) {
+  html:not(.rolando) .botao:hover { color: var(--b-cor-2); }
+  html:not(.rolando) .botao:hover::before { transform: translateY(0) skewY(0deg); }
+}
+.botao:focus-visible { color: var(--b-cor-2); }
+.botao:focus-visible::before { transform: translateY(0) skewY(0deg); }
+
+/* a cópia assinada: foto com borda de papel, assinatura, tiragem e selo holográfico */
+.copia { --larg: calc(250 * var(--u)); position: relative; width: var(--larg); perspective: calc(900 * var(--u)); }
+.copia__papel { position: relative; display: block; padding: calc(var(--larg) * 0.045) calc(var(--larg) * 0.045) calc(var(--larg) * 0.2); background: var(--papel-claro);
+  box-shadow: 0 calc(var(--larg) * 0.02) calc(var(--larg) * 0.05) rgba(0, 0, 0, 0.28), 0 calc(var(--larg) * 0.08) calc(var(--larg) * 0.2) rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--giro, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; will-change: transform; }
+.copia__foto { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #222; }
+/* o brilho do papel: uma mancha de luz que segue o cursor */
+.copia__luz { position: absolute; inset: 0; pointer-events: none; opacity: var(--luz, 0); mix-blend-mode: soft-light;
+  background: radial-gradient(calc(var(--larg) * 0.9) circle at var(--lx, 50%) var(--ly, 30%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%); transition: opacity 0.4s var(--curva); }
+.copia__pe { position: absolute; left: calc(var(--larg) * 0.06); right: calc(var(--larg) * 0.06); bottom: calc(var(--larg) * 0.035); height: calc(var(--larg) * 0.13); display: flex; align-items: center; justify-content: space-between; color: var(--tinta); }
+.copia__rubrica { height: 100%; width: auto; overflow: visible; color: var(--acento); }
+.copia__tiragem { font-family: var(--mono); font-size: max(12px, calc(var(--larg) * 0.048)); letter-spacing: 0.06em; color: var(--tinta-2); margin-left: auto; margin-right: calc(var(--larg) * 0.04); }
+.copia__selo { width: calc(var(--larg) * 0.105); aspect-ratio: 1; border-radius: 50%; flex: none;
+  background: conic-gradient(from calc(var(--holo, 0) * 1deg), #ff5f6d, #ffc371, #f9f871, #7ef29d, #5ad7ff, #a78bfa, #ff7ac6, #ff5f6d);
+  box-shadow: inset 0 0 0 calc(var(--larg) * 0.008) rgba(255, 255, 255, 0.7), inset 0 0 calc(var(--larg) * 0.03) rgba(255, 255, 255, 0.9); }
+.copia__legenda { margin-top: calc(26 * var(--u)); text-align: center; font-family: var(--mono); text-transform: uppercase; }
+.copia__nome { display: block; font-size: max(13px, calc(14 * var(--u))); font-weight: 500; letter-spacing: 0.14em; color: var(--papel-claro); }
+.copia__dado { display: block; margin-top: calc(10 * var(--u)); font-size: max(12px, calc(11.5 * var(--u))); letter-spacing: 0.18em; color: var(--giz-2); }
+
+/* a assinatura (o símbolo #rubrica do index.html): dois traços que se desenham. Cada lugar que a usa diz quanto de
+   cada traço falta desenhar com --t1 e --t2 (1,02 = nada, 0 = inteiro; com 1 exato sobra um pontinho no começo do
+   traço); sem elas, a assinatura aparece inteira. */
+.rubrica { overflow: visible; }
+#rubrica path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; }
+#rubrica path:nth-child(1) { stroke-dashoffset: var(--t1, 0); }
+#rubrica path:nth-child(2) { stroke-dashoffset: var(--t2, 0); }
+
+/* faixa de marcas correndo */
+.faixa { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.faixa__trilho { display: flex; width: max-content; animation: faixa 38s linear infinite; }
+.faixa.is-parada .faixa__trilho { animation-play-state: paused; }
+.faixa__grupo { display: flex; align-items: center; gap: calc(88 * var(--u)); padding-right: calc(88 * var(--u)); }
+@keyframes faixa { to { transform: translateX(-50%); } }
+.marca { display: inline-flex; align-items: center; gap: 0.45em; color: var(--giz); opacity: 0.78; white-space: nowrap; font-size: calc(26 * var(--u)); line-height: 1; }
+.marca svg { height: 1em; width: auto; fill: currentColor; }
+.marca--zefiro { font-family: var(--titulo); font-weight: 900; font-style: italic; letter-spacing: 0.02em; text-transform: uppercase; font-size: calc(30 * var(--u)); transform: skewX(-10deg); }
+.marca--aro { font-family: var(--fonte); font-weight: 300; letter-spacing: 0.42em; text-transform: uppercase; font-size: calc(21 * var(--u)); }
+.marca--cais { font-family: var(--fonte); font-weight: 900; letter-spacing: -0.04em; text-transform: lowercase; font-size: calc(30 * var(--u)); }
+.marca--bento { font-family: var(--titulo); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: calc(2 * var(--u)) solid currentColor; padding: 0.18em 0.5em 0.14em; border-radius: 999px; font-size: calc(21 * var(--u)); }
+.marca--mirra { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: calc(30 * var(--u)); letter-spacing: 0.01em; }
+.marca--duna { font-family: var(--mono); font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; font-size: calc(18 * var(--u)); }
+.marca--faisca { font-family: var(--fonte); font-weight: 800; font-size: calc(26 * var(--u)); letter-spacing: -0.02em; }
+.marca--vertice { font-family: var(--titulo); font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; font-size: calc(22 * var(--u)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa__trilho { animation: none; }
+}
+
+/* barra de rolagem própria (motion/scrollbar.js) */
+.sbar { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 10px; z-index: 70; pointer-events: none; mix-blend-mode: difference; }
+.sbar__alca { position: absolute; right: 0; width: 4px; border-radius: 4px; background: #d9d4cc; opacity: 0; transition: opacity 0.5s, width 0.25s var(--curva); pointer-events: auto; cursor: grab; }
+.sbar.is-on .sbar__alca { opacity: 0.6; }
+.sbar.is-nada { display: none; }
+.sbar.is-arrasto .sbar__alca { cursor: grabbing; }
+@media (hover: hover) { .sbar__alca:hover, .sbar.is-arrasto .sbar__alca { width: 7px; opacity: 0.9; } }
+.abertura .sbar, .menu-aberto .sbar { display: none; }
+
+/* durante a abertura a página não rola (qualquer gesto pula para o fim dela) */
+html.abertura { overflow: hidden; }

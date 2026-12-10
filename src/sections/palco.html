@@ -1,0 +1,108 @@
+<!-- A cena de abertura, presa na tela: o hero, o painel escuro das fotos assinadas que sobe por cima dele com a borda
+     inclinada, o trilho de cópias, a frase e a pilha de bastidores. A rolagem conduz tudo (src/motion/palco.js). -->
+<section class="palco" id="inicio" data-cena>
+  <div class="palco__preso">
+
+    <!-- HERO: o retrato recortado, as fotos passando na lente, a cópia assinada e a assinatura -->
+    <div class="hero">
+      <div class="hero__letras titulo" aria-hidden="true"><span>Lucas</span><span>Lucas</span></div>
+      <div class="grao"></div>
+      <h1 class="so-leitor">Lucas Linhares, fotógrafo e videomaker em São Paulo</h1>
+      <div class="hero__camera">
+        <img class="hero__busto" src="./img/retrato.webp" width="1536" height="1024" fetchpriority="high" onload="this.parentNode.classList.add('is-pronta')"
+          alt="Fotógrafo segura a câmera na frente do rosto, com a lente apontada para você">
+        <!-- a lente: um canvas redondo em cima do vidro, com o reflexo do vidro de volta por cima -->
+        <div class="lente" aria-hidden="true">
+          <canvas class="lente__tela" width="720" height="720"></canvas>
+          <img class="lente__vidro" src="./img/retrato-vidro.webp" alt="" width="250" height="250" decoding="async">
+        </div>
+      </div>
+      <p class="hero__legenda">Fe Vieira no Village Castro. Depois do show ele escreveu: “Muito obrigado por registrar esses momentos.”</p>
+      <div class="hero__direita">
+        <svg class="rubrica hero__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Lucas Linhares"><use href="#rubrica"/></svg>
+        <p class="hero__texto">Fotógrafo e videomaker em São Paulo, formado em Publicidade. Meu trabalho nasce na noite: palcos pequenos, luz de tungstênio, gente feliz de verdade.</p>
+      </div>
+    </div>
+
+    <!-- FOTOS ASSINADAS: o painel escuro, o título gigante, a régua dos anos, o trilho e a frase -->
+    <div class="painel" id="assinadas">
+      <div class="painel__tinta"></div>
+      <div class="grao grao--escuro"></div>
+      <h2 class="painel__titulo titulo" data-justa="palavras">Fotos noturnas</h2>
+      <div class="regua" aria-hidden="true">
+        <span class="regua__ano">Set</span><span class="regua__ano">Out</span><span class="regua__ano">Nov</span><span class="regua__ano">Dez</span><span class="regua__ano">2026</span>
+      </div>
+
+      <ol class="trilho">
+        <li class="copia" style="--giro:1.6deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-sal.webp" alt="Violonista tocando sob luz verde, no Espetto Carioca" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">014/240</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Luz verde</b><span class="copia__dado">Espetto Carioca · out 2026</span></p>
+        </li>
+        <li class="copia" style="--giro:-1.4deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-mestre.webp" alt="Cantor em preto e branco, com a mão no fone de retorno, no Village Castro" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">057/240</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Retorno</b><span class="copia__dado">Village Castro · set 2026</span></p>
+        </li>
+        <li class="copia" style="--giro:2.2deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-meia-noite.webp" alt="Cantor de óculos no microfone, com o violão, no Espetto Carioca" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">102/240</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Voz e violão</b><span class="copia__dado">Espetto Carioca · out 2026</span></p>
+        </li>
+        <li class="copia" style="--giro:-1.8deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-salto.webp" alt="Taça de spritz com laranja, contra a luz do bar" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">188/240</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Último brinde</b><span class="copia__dado">Village Castro · out 2026</span></p>
+        </li>
+      </ol>
+
+      <!-- A FRASE: chega da direita gigante, em pontos, e enche de cor linha a linha -->
+      <blockquote class="frase" id="manifesto">
+        <span class="frase__aspas titulo" aria-hidden="true">“”</span>
+        <div class="frase__bloco">
+          <canvas class="frase__pontos" aria-hidden="true"></canvas>
+          <p class="frase__linhas titulo">
+            <!-- cada linha é uma .frase__linha; no celular as .frase__parte viram as linhas (cinco, mais curtas) -->
+            <span class="frase__linha"><span class="frase__parte">Não dirijo</span> <span class="frase__parte">a cena.</span></span>
+            <span class="frase__linha"><span class="frase__parte">Leio a noite</span></span>
+            <span class="frase__linha"><span class="frase__parte">e espero</span> <span class="frase__parte">o segundo.</span></span>
+          </p>
+        </div>
+        <p class="frase__sub">Luz baixa, sem flash, sem pose forçada. Eu fico no canto até a noite acontecer. <br>“Trabalho incrível, mano!” — Gustavo Simões, cantor</p>
+      </blockquote>
+    </div>
+
+    <!-- a primeira cópia: mora no hero e voa para o começo do trilho quando o painel sobe -->
+    <figure class="copia copia--voa" style="--giro:-2.2deg">
+      <span class="copia__faces">
+        <span class="copia__papel">
+          <img class="copia__foto" src="./img/foto-campea.webp" alt="Fe Vieira canta de olhos fechados no microfone, com o violão" width="900" height="1125" fetchpriority="high">
+          <span class="copia__luz"></span>
+          <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">001/240</span><i class="copia__selo"></i></span>
+        </span>
+        <!-- o verso do papel, que aparece no meio da volta -->
+        <span class="copia__verso" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#marca-k"/></svg><span>Lucas Linhares<br>São Paulo · 2026</span></span>
+      </span>
+      <figcaption class="copia__legenda"><b class="copia__nome">Fe Vieira</b><span class="copia__dado">ISO 3200 · f/1.8 · 1/125</span></figcaption>
+    </figure>
+
+    <!-- a pilha de bastidores, que sobe por cima da frase -->
+    <div class="pilha">
+      <figure class="insta" style="--giro:-4deg; --dx:-14"><img src="./img/insta-1.webp" alt="Lucas sorrindo e fazendo hang loose com as duas mãos, no BBJ" width="640" height="640" decoding="async"></figure>
+      <figure class="insta" style="--giro:3deg; --dx:16"><img src="./img/insta-2.webp" alt="Microfone no pedestal, esperando o show começar" width="640" height="640" decoding="async"></figure>
+      <figure class="insta" style="--giro:-1.5deg; --dx:-2"><img src="./img/insta-3.webp" alt="Garrafa de uísque no balcão, sob a luz quente do bar" width="640" height="640" decoding="async"></figure>
+    </div>
+  </div>
+</section>

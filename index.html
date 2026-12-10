@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lucas Linhares · fotógrafo e videomaker</title>
+  <meta name="description" content="Lucas Linhares, fotógrafo e videomaker em São Paulo. Shows ao vivo, eventos e ensaios, em luz baixa e sem flash.">
+  <meta name="theme-color" content="#090707">
+  <!-- prévia do link quando alguém compartilha (WhatsApp, redes): ao publicar, acrescente og:image e og:url com o
+       endereço completo do site (uma imagem 1200 × 630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Lucas Linhares">
+  <meta property="og:title" content="Lucas Linhares · fotógrafo e videomaker">
+  <meta property="og:description" content="Shows ao vivo, eventos e ensaios em São Paulo. Luz baixa, sem flash, sem pose forçada.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. A abertura liga aqui, antes de qualquer arquivo: a tela é o fundo escuro
+       com a marca no meio (os dois estão neste arquivo). Se o JS não subir em 4 s, a página aparece pronta.
+       ?tema=ciano, ?tema=verde ou ?tema=magenta troca a paleta; ?pronto abre sem a abertura; ?lente mostra onde o site
+       acha que está o vidro da lente no retrato (para acertar a posição ao trocar a foto). -->
+  <script>
+    (function () {
+      var r = document.documentElement, q = location.search;
+      r.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var t = (q.match(/[?&]tema=([a-z]+)/) || [])[1];
+      if (t === 'ciano' || t === 'verde' || t === 'magenta') r.classList.add('tema-' + t);
+      if (/[?&]lente\b/.test(q)) r.classList.add('mostra-lente');
+      var pronto = /[?&]pronto\b/.test(q) || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura');
+        setTimeout(function () { if (!window.__kromo) r.classList.remove('abertura'); }, 4000);
+      }
+    })();
+  </script>
+  <style>
+    html { background: #090707; }
+    html:not(.abertura) { background: #e6e0d7; }
+    body { margin: 0; }
+    /* nada transiciona até a página assentar (senão peças com transição nascem visíveis e somem no 1º quadro) */
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+    .abre { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: #090707; overflow: hidden; }
+    .abertura .abre { display: grid; }
+    .abre__marca { position: relative; width: 52px; height: 52px; }
+    .abre__marca svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .abre__vazia { fill: #3a3536; }
+    .abre__cheia { fill: #f6f3ee; clip-path: inset(calc((1 - var(--carga, 0)) * 100%) 0 0 0); }
+    .abre__ponto { fill: #f01810; opacity: 0; }
+    .abre__num { position: absolute; left: 50%; top: calc(50% + 44px); transform: translateX(-50%); font: 500 10px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; color: #6d6767; }
+    .abertura main, .abertura .nav, .abertura .menu { visibility: hidden; }
+    .abertura.abertura-viva main, .abertura.abertura-viva .nav { visibility: visible; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <link rel="preload" as="image" href="./img/retrato.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/foto-campea.webp">
+</head>
+<body>
+  <!-- o símbolo da marca e a assinatura, desenhados uma vez e chamados com <use> onde aparecem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="marca-k" viewBox="0 0 48 48">
+      <polygon points="6,10 17,6 17,38 6,42"/><polygon points="20,35 32,31 32,41 20,45"/><polygon points="35,30 44,27 44,37 35,40"/>
+    </symbol>
+    <!-- a assinatura: dois traços (o nome e o sublinhado), cada um desenhado do começo ao fim do caminho. Trocar a
+         assinatura é trocar estes dois "d"; ela aparece no hero, no pé de cada cópia e no contato. -->
+    <symbol id="rubrica" viewBox="0 0 200 170">
+      <path pathLength="1" d="M58 16C50 56 40 108 30 148C54 140 76 132 98 128C102 116 112 106 120 110C126 116 120 128 130 126C140 120 142 104 152 108C158 114 152 126 162 122C172 116 178 102 188 96"/>
+      <path pathLength="1" d="M12 158C64 140 132 132 192 140"/>
+    </symbol>
+  </svg>
+  <!-- @secao abre -->
+  <!-- @secao nav -->
+  <!-- @secao menu -->
+  <main>
+    <!-- @secao palco -->
+    <!-- @secao campanhas -->
+    <!-- @secao projeto -->
+    <!-- o fundo do fim da página: "fora do estúdio" e o contato dividem um fundo só, que vai do papel ao escuro.
+         Esta camada (a cor, a luz e o grão) fica presa à tela daqui até o fim da página, e as duas seções passam
+         por cima dela sem fundo próprio: assim não existe emenda entre uma e outra -->
+    <div class="fundo-fim" aria-hidden="true"><div class="fundo-fim__luz"></div><div class="grao"></div><div class="grao grao--escuro"></div></div>
+    <!-- @secao fora -->
+    <!-- @secao contato -->
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

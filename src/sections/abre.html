@@ -1,0 +1,15 @@
+<!-- Abertura: a marca enche com o carregamento, as fotos entram em tela cheia e a câmera sai de dentro da lente.
+     O fundo e a marca aparecem na primeira pintura (estilo no <head> do index.html). -->
+<div class="abre" aria-hidden="true">
+  <div class="abre__marca">
+    <svg class="abre__vazia"><use href="#marca-k"/></svg>
+    <svg class="abre__cheia"><use href="#marca-k"/></svg>
+    <svg viewBox="0 0 48 48"><circle class="abre__ponto" cx="41" cy="21" r="4"/></svg>
+  </div>
+  <span class="abre__num">00</span>
+  <!-- as fotos em tela cheia (canvas), a tinta do acento por cima e a borda inclinada que as revela -->
+  <div class="abre__filme">
+    <canvas class="abre__tela"></canvas>
+    <span class="abre__tinta"></span>
+  </div>
+</div>

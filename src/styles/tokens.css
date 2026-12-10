@@ -1,0 +1,80 @@
+/* Kromo: as cores, as fontes e as unidades. Trocar a marca começa aqui. */
+:root {
+  /* paleta "laboratório", por papel: trocar a cor da marca é mexer só neste bloco */
+  --papel: #efe9e0; /* fundo do hero e das seções claras */
+  --papel-letra: #e0d9ce; /* letras gigantes tom sobre tom atrás do retrato */
+  --papel-claro: #f6f3ee; /* borda das cópias, botão claro */
+  --tinta: #141112; /* texto sobre o papel */
+  --tinta-2: #4f4a47; /* texto de apoio sobre o papel */
+  --acento: #f01810; /* assinatura, títulos sobre o papel, botões */
+  --acento-tinta: #fff6ee; /* texto em cima do acento */
+  --acento-no-escuro: #ff3a2e; /* o acento quando é letra sobre o preto */
+  --noite: #090707; /* seções escuras */
+  --noite-2: #2a0807; /* fundo da frase e do rodapé: o preto puxado para o acento */
+  --noite-3: #2b2223; /* painel do rodapé */
+  --titulo-a: #b3160f; /* degradê dos títulos gigantes de fundo: de cima... */
+  --titulo-b: #3a0d0b; /* ...para baixo, onde some no preto */
+  --giz: #d3cabd; /* texto claro sobre o escuro */
+  --giz-2: #9a918a; /* texto de apoio sobre o escuro */
+  --brilho: #ffc933; /* segundo acento: só o botão do fim */
+  --brilho-tinta: #1b1404;
+
+  --fonte: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titulo: 'Big Shoulders Display Variable', 'Arial Narrow', 'Haettenschweiler', Impact, sans-serif;
+  --mono: 'Azeret Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* curvas da marca (iguais às de src/motion/ease.js) */
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-ida: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* unidade de cena: o hero e as cenas presas foram desenhados em 1440 × 830 e cabem na tela pelos dois lados */
+  --u: min(100vw / 1440, 100svh / 830);
+  /* unidade de seção: 1 px de desenho é 1 px de verdade a partir de 1280 e só encolhe abaixo */
+  --su: min(1px, 100vw / 1280);
+  --m: calc(40 * var(--u)); /* margem lateral */
+  --inclina: 11deg; /* a borda inclinada da marca (ícone do menu, botões, enchimentos) */
+}
+
+/* as outras paletas: ?tema=ciano, ?tema=verde ou ?tema=magenta no endereço (o script do index.html põe a classe) */
+.tema-ciano {
+  --acento: #1238f0;
+  --acento-tinta: #f2f5ff;
+  --acento-no-escuro: #4f72ff;
+  --noite: #08090c;
+  --noite-2: #0a1030;
+  --noite-3: #20232e;
+  --titulo-a: #1a36c4;
+  --titulo-b: #0b1442;
+  --brilho: #ffc933;
+}
+.tema-verde {
+  --acento: #007a3d;
+  --acento-tinta: #f1fff6;
+  --acento-no-escuro: #19c46c;
+  --noite: #080a09;
+  --noite-2: #06200f;
+  --noite-3: #1f2722;
+  --titulo-a: #0b8a46;
+  --titulo-b: #062c16;
+  --brilho: #f6f3ee;
+  --brilho-tinta: #0b1a11;
+}
+.tema-magenta {
+  --acento: #d6087a;
+  --acento-tinta: #fff3fa;
+  --acento-no-escuro: #ff3fa2;
+  --noite: #0b080a;
+  --noite-2: #240a18;
+  --noite-3: #2a2127;
+  --titulo-a: #b30a68;
+  --titulo-b: #3b0a24;
+  --brilho: #ffe14a;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: min(100vw / 390, 100svh / 700);
+    --su: min(1px, 100vw / 390);
+    --m: calc(20 * var(--u));
+  }
+}

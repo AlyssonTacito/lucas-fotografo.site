@@ -1,0 +1,68 @@
+/* A cena presa e o hero. Medidas em --u (o quadro de desenho é 1440 × 830). */
+.palco { position: relative; height: calc(var(--palco-telas, 6.7) * 100svh); background: var(--noite); }
+.palco__preso { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+.hero { position: absolute; inset: 0; overflow: hidden; background: var(--papel); color: var(--tinta); }
+/* o nome gigante tom sobre tom, em duas linhas desencontradas; anda um pouco contra o cursor */
+.hero__letras { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; font-weight: 900; font-size: calc(500 * var(--u)); line-height: 0.8; letter-spacing: 0.01em; white-space: nowrap; color: var(--papel-letra);
+  transform: translate(-50%, -52%) translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(var(--ls, 1)); text-shadow: 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.35); }
+.hero__letras span:first-child { transform: translateX(-19%); }
+.hero__letras span:last-child { transform: translateX(21%); }
+
+/* o retrato recortado, de pé no fim da tela. --zoom e a origem no centro da lente fazem a saída da abertura */
+.hero__camera { position: absolute; left: 50%; bottom: 0; width: calc(1167 * var(--u)); aspect-ratio: 1536 / 1024; transform-origin: 50.85% 44.82%;
+  transform: translateX(-50%) translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(var(--zoom, 1)); }
+.hero__busto { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a lente: o quadrado em volta do vidro (na foto de 1536 × 1024, o vidro tem centro em 781, 459 e raio 115) */
+.lente { position: absolute; left: 42.71%; top: 32.62%; width: 16.276%; aspect-ratio: 1; }
+/* janela reta (óculos de lente única, viseira, tela de celular): data-forma="reta" na .lente, a caixa com a proporção
+   da janela (aspect-ratio na .lente) e o arredondado dos cantos em --canto */
+.lente[data-forma='reta'] .lente__tela, .lente[data-forma='reta']::after { left: 0; top: 0; width: 100%; height: 100%; border-radius: var(--canto, 10%); }
+.lente[data-forma='reta'] .lente__vidro { -webkit-mask-image: none; mask-image: none; border-radius: var(--canto, 10%); }
+/* ?lente: o contorno do vidro por cima da foto, para conferir a posição ao trocar o retrato */
+.mostra-lente .lente { outline: 2px solid #ff00d4; }
+.mostra-lente .lente__tela { opacity: 0.55; outline: 2px solid #00e5ff; }
+.mostra-lente .lente__vidro { display: none; }
+/* a lente só aparece com o retrato (senão o círculo escuro pisca sozinho na primeira pintura) */
+.hero__camera:not(.is-pronta) .lente { visibility: hidden; }
+.lente__tela { position: absolute; left: 4.5%; top: 4.5%; width: 91%; height: 91%; border-radius: 50%; background: #050404; }
+.lente::after { content: ''; position: absolute; left: 4.5%; top: 4.5%; width: 91%; height: 91%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.62) 100%), linear-gradient(135deg, rgba(255, 120, 210, 0.16), rgba(120, 255, 200, 0) 45%, rgba(110, 160, 255, 0.14));
+  box-shadow: inset 0 0 0 calc(1.5 * var(--u)) rgba(0, 0, 0, 0.7); }
+/* o reflexo do próprio vidro, tirado da foto, de volta por cima das imagens */
+.lente__vidro { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; opacity: 0.9;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 45%, transparent 46.2%); mask-image: radial-gradient(circle at 50% 50%, #000 0 45%, transparent 46.2%); }
+
+.hero__legenda, .hero__texto { font-size: max(13px, calc(15.5 * var(--u))); line-height: 1.27; letter-spacing: -0.004em; color: var(--tinta); }
+.hero__legenda { position: absolute; left: var(--m); top: calc(606 * var(--u)); width: calc(178 * var(--u)); min-width: 150px; }
+.hero__direita { position: absolute; right: var(--m); top: calc(410 * var(--u)); width: calc(198 * var(--u)); min-width: 160px; }
+.hero__rubrica { display: block; width: 100%; height: auto; color: var(--acento); }
+.hero__texto { margin-top: calc(28 * var(--u)); margin-left: calc(4 * var(--u)); width: calc(178 * var(--u)); min-width: 150px; }
+/* o parágrafo da direita entra palavra por palavra (o JS separa as palavras) */
+.hero__texto .p { opacity: var(--o, 1); }
+
+/* a primeira cópia: nasce no canto esquerdo do hero (reduzida) e voa para o começo do trilho */
+/* os valores de partida (canto esquerdo do hero, a 60% do tamanho) já estão aqui, para a primeira pintura sair certa
+   antes de o script medir; depois o motion/palco.js escreve os mesmos em px */
+.copia--voa { --vx: calc(var(--m) - 50vw + 170 * var(--u)); --vy: calc(254 * var(--u)); --vk: 0.6;
+  position: absolute; left: calc(50% - 170 * var(--u)); top: calc(118 * var(--u)); z-index: 5; margin: 0; transform-origin: 0 0;
+  transform: translate3d(var(--vx, 0px), calc(var(--vy, 0px) + var(--sobe, 0px)), 0) scale(var(--vk, 1)); will-change: transform; }
+.copia--voa .copia__faces { position: relative; display: block; transform-style: preserve-3d; transform: rotateY(var(--volta, 0deg)); }
+.copia--voa .copia__papel { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.copia__verso { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: calc(14 * var(--u)); background: #efeae2; color: var(--tinta-2);
+  transform: rotate(var(--giro, 0deg)) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font-family: var(--mono); font-size: max(12px, calc(12 * var(--u))); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; line-height: 1.6;
+  box-shadow: 0 calc(5 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.28); }
+.copia__verso svg { width: calc(46 * var(--u)); height: calc(46 * var(--u)); fill: var(--acento); }
+.copia--voa .copia__legenda { opacity: var(--leg, 0); }
+/* no meio da volta troca a face à vista: a frente some e o verso aparece (classe posta pelo motion/palco.js) */
+.copia--voa .copia__verso { visibility: hidden; }
+.copia--voa.is-costas .copia__verso { visibility: visible; }
+.copia--voa.is-costas .copia__papel { visibility: hidden; }
+
+/* a pilha de bastidores: fotos instantâneas que sobem de baixo e pousam tortas no meio da tela */
+.pilha { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.insta { position: absolute; left: 50%; top: 50%; width: calc(330 * var(--u)); margin: 0; padding: calc(15 * var(--u)) calc(15 * var(--u)) calc(64 * var(--u)); background: var(--papel-claro);
+  box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.35), 0 calc(30 * var(--u)) calc(70 * var(--u)) rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%) translate3d(calc(var(--dx, 0) * var(--u)), var(--iy, 120svh), 0) rotate(var(--ir, var(--giro, 0deg))); will-change: transform; }
+.insta img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #1b1818; }

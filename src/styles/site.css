@@ -1,0 +1,17 @@
+/* A folha única do site, ligada por <link> no index.html (nunca importada pelo JS: no dev do Vite o CSS importado
+   pelo JS só chega depois dos módulos e a página aparece crua). */
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/azeret-mono';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/abre.css';
+@import '../sections/nav.css';
+@import '../sections/menu.css';
+@import '../sections/hero.css';
+@import '../sections/painel.css';
+@import '../sections/campanhas.css';
+@import '../sections/projeto.css';
+@import '../sections/fora.css';
+@import '../sections/contato.css';
+@import '../sections/celular.css';
