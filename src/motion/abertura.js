@@ -19,6 +19,8 @@ export function abertura({ lenis, hero, rolo, palco }) {
   // sem abertura: a página já nasce montada
   if (!html.classList.contains('abertura')) {
     abre?.remove();
+    gsap.set(hero.tela.closest('.lente'), { autoAlpha: 0 });
+    hero.apagaLente();
     rolo.carrega().then(() => { if (REDUZIDO) hero.lente.fixa(0); else palco?.atualiza(); });
     hero.vivo(true);
     return;
@@ -118,6 +120,8 @@ export function abertura({ lenis, hero, rolo, palco }) {
       .fromTo(copia, { opacity: 0, '--sobe': `${40 * U}px` }, { opacity: 1, '--sobe': '0px', duration: 0.8, ease: 'kr-out', immediateRender: false }, S + 0.62)
       .fromTo(hero.legenda, { opacity: 0, y: 14 * U }, { opacity: 1, y: 0, duration: 0.7, ease: 'kr-out', immediateRender: false }, S + 0.76)
       .fromTo(nav, { opacity: 0, y: -10 * U }, { opacity: 1, y: 0, duration: 0.6, ease: 'kr-out', stagger: 0.07, immediateRender: false, clearProps: 'opacity,transform' }, S + 0.66);
+    // a câmera assentou: as fotos somem do vidro e fica a lente de verdade
+    tl.to(hero.tela.closest('.lente'), { autoAlpha: 0, duration: 0.8, ease: 'power1.inOut', onComplete: hero.apagaLente }, S + 1.0);
     hero.assina(tl, S + 0.8);
     if (pulou) tl.progress(1);
   }

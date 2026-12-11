@@ -61,9 +61,13 @@ export function criarHero({ rolo }) {
     gsap.set(letras, { opacity: 0 });
   }
 
+  // as fotos na lente só existem na abertura: depois o vidro da própria câmera fica à vista e o rolo para
+  let semFotos = false;
+  function apagaLente() { semFotos = true; lente.desliga(); }
+
   return {
-    hero, camera, letras, legenda, tela, lente, assina, esconde,
+    hero, camera, letras, legenda, tela, lente, assina, esconde, apagaLente,
     /** liga e desliga o que só importa com o hero à vista (a lente tocando e a paralaxe) */
-    vivo(v) { ativa = v; if (REDUZIDO) return; v ? lente.liga() : lente.desliga(); },
+    vivo(v) { ativa = v; if (REDUZIDO || semFotos) return; v ? lente.liga() : lente.desliga(); },
   };
 }
