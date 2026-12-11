@@ -10,11 +10,11 @@
 .hero__letras span:last-child { transform: translateX(21%); }
 
 /* o retrato recortado, de pé no fim da tela. --zoom e a origem no centro da lente fazem a saída da abertura */
-.hero__camera { position: absolute; left: 50%; bottom: 0; width: calc(1167 * var(--u)); aspect-ratio: 1536 / 1024; transform-origin: 50.85% 44.82%;
+.hero__camera { position: absolute; left: 50%; bottom: 0; width: calc(1167 * var(--u)); aspect-ratio: 1536 / 1024; transform-origin: 54.77% 60.81%;
   transform: translateX(-50%) translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(var(--zoom, 1)); }
-.hero__busto { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* a lente: o quadrado em volta do vidro (na foto de 1536 × 1024, o vidro tem centro em 781, 459 e raio 115) */
-.lente { position: absolute; left: 42.71%; top: 32.62%; width: 16.276%; aspect-ratio: 1; }
+.hero__busto { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(46 * var(--u)) calc(38 * var(--u)) rgba(20, 17, 18, 0.28)); }
+/* a lente: o quadrado em volta do vidro (na foto de 1536 × 1024, o vidro tem centro em 841, 623 e raio 208) */
+.lente { position: absolute; left: 40.086%; top: 38.777%; width: 29.378%; aspect-ratio: 1; }
 /* janela reta (óculos de lente única, viseira, tela de celular): data-forma="reta" na .lente, a caixa com a proporção
    da janela (aspect-ratio na .lente) e o arredondado dos cantos em --canto */
 .lente[data-forma='reta'] .lente__tela, .lente[data-forma='reta']::after { left: 0; top: 0; width: 100%; height: 100%; border-radius: var(--canto, 10%); }
