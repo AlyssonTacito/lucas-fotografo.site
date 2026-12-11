@@ -20,8 +20,7 @@
   .rodape__marca:hover { color: var(--papel-claro); transform: rotate(-6deg); }
 }
 .rodape__links a:active { color: var(--acento-no-escuro); }
-.rodape__baixo { left: calc(22 * var(--u)); right: calc(22 * var(--u)); bottom: calc(92 * var(--u)); display: flex; align-items: center; justify-content: space-between; }
-.rodape__mini { width: calc(88 * var(--u)); height: auto; transform: rotate(-8deg); }
+.rodape__baixo { left: calc(22 * var(--u)); right: calc(22 * var(--u)); bottom: calc(92 * var(--u)); display: flex; align-items: center; justify-content: flex-end; }
 .rodape .redes { gap: calc(6 * var(--u)); }
 .rodape .redes__link { width: calc(36 * var(--u)); height: calc(36 * var(--u)); min-width: 34px; min-height: 34px; }
 .rodape .redes__link svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); min-width: 17px; min-height: 17px; }

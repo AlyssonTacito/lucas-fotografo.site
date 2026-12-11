@@ -118,7 +118,6 @@
   .rodape__links { grid-template-columns: 1fr 1fr; column-gap: calc(12 * var(--u)); }
   .rodape__links a { font-size: max(18px, calc(19 * var(--u))); line-height: 2.35; }
   .rodape__baixo { margin-top: calc(14 * var(--u)); }
-  .rodape__mini { width: calc(76 * var(--u)); }
   .rodape .redes__link { min-width: 44px; min-height: 44px; }
   .rodape__creditos { margin-top: calc(14 * var(--u)); font-size: 12px; row-gap: calc(8 * var(--u)); }
   /* os links pequenos ganham área de toque sem mudar o desenho */
