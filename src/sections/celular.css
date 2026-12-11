@@ -101,20 +101,16 @@
   .varal__copia { width: calc(236 * var(--u)); scroll-snap-align: center; }
   .varal__copia figcaption { font-size: max(13px, calc(13.5 * var(--u))); left: calc(18 * var(--u)); right: calc(18 * var(--u)); bottom: calc(18 * var(--u)); }
 
-  /* CONTATO: a chamada em cima, o fotógrafo embaixo, à direita, e o painel como um bloco no fim */
+  /* CONTATO: a chamada em cima, a faixa e o painel como um bloco no fim */
   .contato { height: auto; min-height: 0; display: flex; flex-direction: column; }
   .contato__centro { order: 1; }
-  .contato__perfil { order: 2; }
   .contato__faixa { order: 3; }
   .rodape { order: 4; }
   .contato__centro { position: relative; left: auto; top: auto; transform: none; padding: calc(92 * var(--u)) var(--m) 0; }
   .contato__rubrica { width: calc(104 * var(--u)); }
   .contato__titulo { margin-top: calc(16 * var(--u)); font-size: calc(60 * var(--u)); }
   .contato__botao { width: 100%; margin-top: calc(26 * var(--u)); height: calc(56 * var(--u)); padding: 0; font-size: max(15px, calc(16 * var(--u))); }
-  .contato__perfil { position: relative; right: auto; bottom: auto; display: block; height: 46svh; margin: calc(18 * var(--u)) 0 0 auto; transform: translate3d(6%, var(--perfil-y, 0px), 0); }
-  /* a faixa (25 de altura) passa por cima do pé da foto, e o painel começa 2 antes do corte reto dela, para
-     cobri-lo; por isso o painel é opaco aqui */
-  .contato__faixa { position: relative; left: auto; right: auto; bottom: auto; margin: calc(-34 * var(--u)) 0 calc(7 * var(--u)); }
+  .contato__faixa { position: relative; left: auto; right: auto; bottom: auto; margin: calc(56 * var(--u)) 0 calc(14 * var(--u)); }
   .rodape { position: relative; left: auto; top: auto; bottom: auto; width: auto; min-width: 0; margin: 0 calc(10 * var(--u)) max(calc(10 * var(--u)), env(safe-area-inset-bottom)); padding: calc(22 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)); }
   .rodape::before { background: var(--noite-3); -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: polygon(0 calc(10 * var(--u)), calc(10 * var(--u)) 0, calc(100% - 10 * var(--u)) 0, 100% calc(10 * var(--u)), 100% calc(100% - 10 * var(--u)), calc(100% - 10 * var(--u)) 100%, calc(10 * var(--u)) 100%, 0 calc(100% - 10 * var(--u))); }
   .rodape > * { position: relative; left: auto; right: auto; top: auto; bottom: auto; }

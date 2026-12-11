@@ -84,6 +84,6 @@ export function fim() {
     .to(enche, { '--x': 1, duration: 0.85, ease: 'kr-io', stagger: 0.16 }, 0.45)
     .to(botao, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }, 1.05);
   ScrollTrigger.create({ trigger: contato, start: 'top 46%', onEnter: () => tl.play(), onLeaveBack: () => tl.pause(0) });
-  ScrollTrigger.create({ trigger: contato, start: 'top bottom', end: 'top top',
+  if (perfil) ScrollTrigger.create({ trigger: contato, start: 'top bottom', end: 'top top',
     onUpdate: (st) => perfil.style.setProperty('--perfil-y', `${((1 - st.progress) * 0.16 * alturaTela()).toFixed(1)}px`) });
 }

@@ -30,8 +30,8 @@
 .rodape__creditos a { transition: color 0.3s; }
 @media (hover: hover) { .rodape__creditos a:hover { color: var(--papel-claro); } }
 
-/* o bloco fica um pouco à esquerda do meio: o centro do espaço entre o painel e o fotógrafo */
-.contato__centro { position: absolute; z-index: 3; left: calc(50% - 40 * var(--u)); top: 49%; display: grid; justify-items: center; text-align: center; transform: translate(-50%, -50%); }
+/* o bloco fica no centro do espaço à direita do painel */
+.contato__centro { position: absolute; z-index: 3; left: calc(50% + 162 * var(--u)); top: 49%; display: grid; justify-items: center; text-align: center; transform: translate(-50%, -50%); }
 .contato__rubrica { width: calc(136 * var(--u)); height: auto; color: var(--acento-no-escuro); }
 .contato__titulo { display: grid; justify-items: center; margin-top: calc(26 * var(--u)); font-size: calc(112 * var(--u)); line-height: 0.93; color: color-mix(in srgb, var(--papel-claro) 20%, transparent); }
 /* as linhas da chamada enchem como a frase: a tinta clara entra por uma borda inclinada (--x de 0 a 1) */
@@ -44,9 +44,6 @@
 .contato__insta:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
 .contato__botao { margin-top: calc(40 * var(--u)); height: calc(74 * var(--u)); min-height: 52px; padding: 0 calc(62 * var(--u)); font-size: max(15px, calc(19 * var(--u))); }
 
-/* o fotógrafo sangra pela direita: o ombro cortado pela borda da foto fica fora da tela */
-.contato__perfil { position: absolute; right: calc(-84 * var(--u)); bottom: 0; height: calc(770 * var(--u)); width: auto; max-width: none; transform: translate3d(var(--perfil-x, 0px), var(--perfil-y, 0px), 0); pointer-events: none; }
-/* no desktop a faixa de marcas passa por trás dele */
-@media (min-width: 761px) { .contato__perfil { z-index: 1; } }
+/* a faixa de marcas no pé, do painel até a borda direita */
 .contato__faixa { position: absolute; left: calc(324 * var(--u)); right: 0; bottom: calc(36 * var(--u)); }
 .contato__faixa .marca { color: color-mix(in srgb, var(--papel-claro) 70%, transparent); }
