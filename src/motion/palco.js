@@ -6,21 +6,30 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { alturaTela, u, lerp, clamp, faixa, suave, saida, CELULAR } from './ease.js';
 
+// antes de tudo, o cartaz de divulgação sobe por cima do hero e fica um tempo parado; o resto anda C telas depois
+const C = 1.3, CC = 1.15;
+const depois = (o, d) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => x + d) : v + d]));
 export const T = {
-  sobe: [0, 0.95], // o painel cobre o hero e a cópia voa
-  trilho: [0.95, 3.85], // as cópias andam de lado
-  frase: [2.85, 3.85], // a frase chega da direita, encolhendo
-  enche: 3.5, // marco: a frase enche de cor (ainda assentando)
-  pilha: 4.3, // as fotos de bastidor começam a subir
-  fim: 5.9, // a cena solta
+  cartaz: [0, C], // o cartaz sobe e fica
+  ...depois({
+    sobe: [0, 0.95], // o painel cobre o hero (e o cartaz) e a cópia voa
+    trilho: [0.95, 3.85], // as cópias andam de lado
+    frase: [2.85, 3.85], // a frase chega da direita, encolhendo
+    enche: 3.5, // marco: a frase enche de cor (ainda assentando)
+    pilha: 4.3, // as fotos de bastidor começam a subir
+    fim: 5.9, // a cena solta
+  }, C),
 };
 export const TC = {
-  sobe: [0, 0.9],
-  trilho: [0.9, 1.5], // o trilho fica parado na tela (quem anda de lado é o dedo)
-  frase: [1.5, 2.25], // o trilho sai por cima e a frase chega, encolhendo
-  enche: 2.0,
-  pilha: 2.6,
-  fim: 3.95,
+  cartaz: [0, CC],
+  ...depois({
+    sobe: [0, 0.9],
+    trilho: [0.9, 1.5], // o trilho fica parado na tela (quem anda de lado é o dedo)
+    frase: [1.5, 2.25], // o trilho sai por cima e a frase chega, encolhendo
+    enche: 2.0,
+    pilha: 2.6,
+    fim: 3.95,
+  }, CC),
 };
 const VOLTA = 360; // graus que a cópia gira no voo
 const REPOUSO = [-8, 12, 2]; // onde cada foto da pilha pousa (em u, a partir do meio da tela)
@@ -32,6 +41,7 @@ export function criarPalco({ hero, frase }) {
   const regua = secao.querySelector('.regua');
   const voa = secao.querySelector('.copia--voa');
   const fraseEl = secao.querySelector('.frase');
+  const cartaz = secao.querySelector('.cartaz');
   const bloco = secao.querySelector('.frase__bloco');
   const pilha = [...secao.querySelectorAll('.insta')].map((el) => ({ el, giro: parseFloat(el.style.getPropertyValue('--giro')) || 0 }));
   const celular = CELULAR();
@@ -68,6 +78,15 @@ export function criarPalco({ hero, frase }) {
     painel.style.setProperty('--yd', `${yd.toFixed(1)}px`);
     painel.style.visibility = w > 0 ? 'visible' : 'hidden';
     hero.hero.style.visibility = w < 1 ? 'visible' : 'hidden';
+
+    // o cartaz: sobe de baixo, um pouco torto, e assenta no meio; o hero escurece atrás. Some quando o painel cobre
+    if (cartaz) {
+      const c = saida(faixa(s, t.cartaz[0] + 0.05, t.cartaz[0] + 0.75), 2.2);
+      cartaz.style.setProperty('--cy', `${lerp(H * 1.05, 0, c).toFixed(1)}px`);
+      cartaz.style.setProperty('--cr', `${lerp(7, -1.5, c).toFixed(2)}deg`);
+      cartaz.style.setProperty('--cv', c.toFixed(3));
+      cartaz.style.visibility = c > 0 && w < 1 ? 'visible' : 'hidden';
+    }
     hero.vivo(w < 1);
 
     const q = faixa(s, t.frase[0], t.frase[1]);
