@@ -52,7 +52,7 @@ export function criarPalco({ hero, frase }) {
       vk0 = 0.6;
       vx0 = 40 * U - (W / 2 - 170 * U); // do canto esquerdo do hero até a primeira vaga do trilho
       vy0 = 254 * U;
-      xFim = -(W / 2 + 1670 * U + 250 * U + 70 * U); // a última cópia sai inteira pela esquerda
+      xFim = -(W / 2 + 2130 * U + 250 * U + 70 * U); // a última cópia sai inteira pela esquerda
     }
   }
 

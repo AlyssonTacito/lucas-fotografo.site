@@ -27,6 +27,7 @@
 .trilho > .copia:nth-child(2) { left: calc(50% + 750 * var(--u)); top: calc(56 * var(--u)); }
 .trilho > .copia:nth-child(3) { left: calc(50% + 1210 * var(--u)); top: calc(258 * var(--u)); }
 .trilho > .copia:nth-child(4) { left: calc(50% + 1670 * var(--u)); top: calc(140 * var(--u)); }
+.trilho > .copia:nth-child(5) { left: calc(50% + 2130 * var(--u)); top: calc(276 * var(--u)); }
 
 /* a cópia sob o cursor: o papel inclina e a luz passa por cima (motion/copias.js põe --rx, --ry, --lx, --ly) */
 @media (hover: hover) {

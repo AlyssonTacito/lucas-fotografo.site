@@ -23,6 +23,8 @@
 .peca__folha { position: absolute; top: 0; width: calc(330 * var(--u)); height: auto; padding: calc(10 * var(--u)); background: var(--papel-claro); box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) rgba(0, 0, 0, 0.5); }
 .peca__folha:nth-child(1) { left: 0; transform: rotate(-4deg); z-index: 1; }
 .peca__folha:nth-child(2) { right: 0; top: calc(34 * var(--u)); transform: rotate(3.5deg); }
+/* casa com uma foto só: a folha fica no meio */
+.peca__folha:only-child { left: 50%; right: auto; top: 0; transform: translateX(-50%) rotate(-3deg); }
 
 .campanhas__info { position: absolute; left: var(--m); bottom: calc(132 * var(--u)); display: flex; gap: calc(40 * var(--u)); }
 /* a barrinha de passos: o passo atual é um traço, os outros são pontos */
